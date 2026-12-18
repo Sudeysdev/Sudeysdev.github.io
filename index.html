@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -157,6 +157,110 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Personal editorial redesign: restrained typography, warm paper palette, less template-like UI */
+:root{
+  --bg:#f5f1e8; --bg2:#ebe5d9; --card:#fbf9f4; --line:#d8d0c2;
+  --text:#20231f; --muted:#686b62; --a1:#b84c35; --a2:#315c54;
+  --grad:linear-gradient(120deg,#b84c35,#315c54);
+  --radius:5px; --shadow:0 12px 28px rgba(39,35,27,.08);
+}
+[data-theme="dark"]{
+  --bg:#171a18; --bg2:#202522; --card:#242a26; --line:#3b443e;
+  --text:#eee9df; --muted:#b0b5aa; --a1:#e18a70; --a2:#91b9a9;
+  --grad:linear-gradient(120deg,#e18a70,#91b9a9);
+  --shadow:0 12px 28px rgba(0,0,0,.2);
+}
+html{scroll-padding-top:76px}
+body{font-family:Inter,Arial,sans-serif;letter-spacing:-.01em}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+.wrap{width:min(1120px,100% - 56px)}
+section{padding:86px 0}
+.grad{background:none;color:var(--a1);-webkit-text-fill-color:currentColor}
+.eyebrow{letter-spacing:.13em;color:var(--a2)}
+#progress{background:var(--a1);height:2px}
+nav{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 94%,transparent)}
+nav .wrap{height:74px}
+.logo{font-family:Georgia,serif;font-size:1.35rem;letter-spacing:-.04em}
+.logo span{color:var(--a1)}
+.links{gap:30px}
+.links a{font-size:.86rem}
+.icon-btn{border-radius:4px;background:transparent}
+.hero{min-height:88svh;padding-top:100px}
+.hero::before,.hero::after{display:none}
+.hero-grid{grid-template-columns:1.25fr .75fr;gap:8vw}
+.badge{border:0;border-radius:0;background:transparent;padding:0;color:var(--a2);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.dot{width:7px;height:7px;box-shadow:none;animation:none}
+.hero h1{font-size:clamp(3.2rem,7vw,6.3rem);line-height:.98;max-width:720px;margin:22px 0}
+.role{font-size:1.12rem;min-height:1.7em}
+.role b{color:var(--a1)}
+.cursor{background:var(--a1)}
+.hero p.bio{max-width:530px;font-size:1.02rem;line-height:1.85}
+.btn{border-radius:3px;padding:12px 19px;background:transparent;font-size:.88rem}
+.btn:hover{transform:translateY(-2px);box-shadow:none}
+.btn.primary{background:var(--a1);color:#fff}
+.btn.primary:hover{background:var(--a2)}
+.socials{gap:8px}
+.socials a{border-radius:3px;background:transparent}
+.avatar{max-width:315px}
+.avatar::before{display:none}
+.avatar .inner{inset:0;border-radius:3px;background:var(--bg2);border:1px solid var(--line)}
+.avatar img{filter:saturate(.78);object-position:center}
+.avatar .initials{font-family:Georgia,serif;color:var(--a1)}
+.code-chip{border-radius:2px;box-shadow:none;background:var(--text);color:var(--bg)!important;font-weight:500}
+.c1{top:8%;right:-9%}.c2{bottom:8%;left:-10%}
+.stats{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{background:transparent;border:0;border-right:1px solid var(--line);border-radius:0;padding:24px 12px}
+.stat:last-child{border-right:0}
+.stat strong{font-family:Georgia,serif;font-size:2.3rem;color:var(--a1)}
+.card{border-radius:4px;box-shadow:none;background:var(--card);border-color:var(--line)}
+.card:hover{transform:translateY(-3px);border-color:var(--a1)}
+.card h3{font-family:Georgia,serif;font-size:1.35rem}
+.timeline{border-color:var(--line)}
+.tl::before{background:var(--a1);box-shadow:0 0 0 4px var(--card)}
+.tl small{color:var(--a1)}
+#projects{background:var(--bg2)!important}
+.projects{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:18px}
+.proj{border-radius:4px}
+.proj:hover{transform:translateY(-4px)}
+.thumb{height:145px;font-size:2.7rem}
+.t1{background:#d9ded4}.t2{background:#e7d5c8}.t3{background:#d0ded7}
+[data-theme="dark"] .t1{background:#344139}
+[data-theme="dark"] .t2{background:#4b3933}
+[data-theme="dark"] .t3{background:#30473d}
+.status{border-radius:2px;letter-spacing:.05em;text-transform:uppercase}
+.tags span,.pills span{border-radius:3px}
+.chip{border-radius:3px;background:transparent}
+.chip.on{background:var(--a1);color:#fff}
+.proj .row a{color:var(--a1)}
+.skill-groups{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.pills span{background:var(--bg2)}
+.contact{background:var(--bg2)!important}
+.contact .card{max-width:700px}
+input,textarea{border-radius:3px;background:var(--bg);border-color:var(--line)}
+input:focus,textarea:focus{border-color:var(--a1)}
+footer{border-color:var(--line)}
+#top{border-radius:3px;background:var(--text);color:var(--bg)}
+.rv{transform:translateY(16px)}
+@media(max-width:860px){
+ .hero{min-height:auto;padding:130px 0 75px}
+ .hero-grid{grid-template-columns:1fr;gap:38px}
+ .avatar{max-width:210px;order:-1;margin:0}
+ .c1{right:-4%}.c2{left:-4%}
+ .hero h1{font-size:clamp(3rem,12vw,5rem)}
+}
+@media(max-width:780px){
+ .wrap{width:min(100% - 36px,1120px)}
+ .links{background:var(--bg);border-color:var(--line)}
+}
+@media(max-width:560px){
+ section{padding:68px 0}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(2){border-right:0}
+ .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .btns{gap:9px}
+}
+
 </style>
 </head>
 <body>
@@ -191,7 +295,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
       <div class="btns">
         <a class="btn primary" href="#projects">View my work →</a>
         <a class="btn" href="#contact">Get in touch</a>
-        <a class="btn" id="cv-btn" href="cv.pdf" download hidden>⬇ Download CV</a>
       </div>
       <div class="socials">
         <a href="https://github.com/Sudeysdev" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a>
@@ -478,9 +581,6 @@ async function loadProjects(){
   }catch(e){/* keep fallback cards */}
 }
 loadProjects();
-
-// CV button only appears if cv.pdf exists next to this page
-fetch('cv.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&!(r.headers.get('content-type')||'').includes('html'))$('#cv-btn').hidden=false}).catch(()=>{});
 
 // visit counter (once per browser session)
 try{if(!sessionStorage.getItem('v')){sessionStorage.setItem('v','1');api('/api/visit',{method:'POST'}).catch(()=>{})}}catch(e){}
